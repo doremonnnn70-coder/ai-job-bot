@@ -1,4 +1,4 @@
-name: ClipForge Auto Bot
+name: All-Rounder Auto Bot
 
 on:
   schedule:
@@ -21,12 +21,13 @@ jobs:
         with:
           python-version: '3.11'
 
-      - name: Install dependencies
+      - name: Install FFmpeg and Dependencies
         run: |
+          sudo apt-get update && sudo apt-get install -y ffmpeg
           python -m pip install --upgrade pip
           pip install -r requirements.txt
 
-      - name: Run ClipForge Bot
+      - name: Run All-Rounder Bot
         env:
           GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
           TELEGRAM_TOKEN: ${{ secrets.TELEGRAM_TOKEN }}
