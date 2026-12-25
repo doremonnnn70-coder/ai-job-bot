@@ -1,4 +1,4 @@
-name: 24x7 AI All-Rounder Bot
+name: ClipForge Auto Bot
 
 on:
   schedule:
@@ -11,23 +11,32 @@ permissions:
 jobs:
   run-bot:
     runs-on: ubuntu-latest
+
     steps:
-      - uses: actions/checkout@v4
-      - uses: actions/setup-python@v5
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Set up Python
+        uses: actions/setup-python@v5
         with:
           python-version: '3.11'
-      - run: pip install -r requirements.txt
-      - name: Run AI Bot
+
+      - name: Install dependencies
+        run: |
+          python -m pip install --upgrade pip
+          pip install -r requirements.txt
+
+      - name: Run ClipForge Bot
         env:
           GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
           TELEGRAM_TOKEN: ${{ secrets.TELEGRAM_TOKEN }}
           TELEGRAM_CHAT_ID: ${{ secrets.TELEGRAM_CHAT_ID }}
-          FREELANCER_TOKEN: ${{ secrets.FREELANCER_TOKEN }}
         run: python bot.py
-      - name: Save Seen Jobs
+
+      - name: Save bot state
         run: |
-          git config user.name "AI Bot"
-          git config user.email "bot@github.com"
-          git add seen_jobs.json || true
-          git commit -m "update jobs" || true
+          git config --local user.email "action@github.com"
+          git config --local user.name "GitHub Action"
+          git add bot_state.json || true
+          git commit -m "Update bot state" || true
           git push || true
