@@ -4,3 +4,5 @@ feedparser
 google-genai
 pandas
 openpyxl
+yt-dlp
+gdown
