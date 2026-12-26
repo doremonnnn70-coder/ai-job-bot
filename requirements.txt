@@ -1,8 +1,0 @@
-requests
-beautifulsoup4
-feedparser
-google-genai
-pandas
-openpyxl
-yt-dlp
-gdown
